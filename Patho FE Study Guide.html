@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid & Electrolyte Mastery 🧠</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .nav-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .nav-btn:not(.active) {
+            background: white;
+            color: #667eea;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .flashcard {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border-radius: 15px;
+            padding: 40px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .flashcard:hover {
+            transform: scale(1.02);
+        }
+        
+        .flashcard.flipped {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .flashcard-content h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+        
+        .flashcard-content p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+        
+        .quiz-option {
+            padding: 15px 20px;
+            margin: 10px 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .quiz-option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.correct {
+            background: #48bb78;
+            color: white;
+            border-color: #48bb78;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f56565;
+            color: white;
+            border-color: #f56565;
+        }
+        
+        .score-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        
+        .electrolyte-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: transform 0.3s;
+        }
+        
+        .electrolyte-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .electrolyte-card h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+        
+        .badge-high {
+            background: #fc8181;
+            color: white;
+        }
+        
+        .badge-low {
+            background: #63b3ed;
+            color: white;
+        }
+        
+        .badge-normal {
+            background: #68d391;
+            color: white;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .scenario-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        const flashcardsData = [
+            {
+                term: "ECV Deficit",
+                definition: "Loss of sodium and water in equal proportions leading to decreased circulating volume with normal osmolality. Think: hemorrhage, vomiting, diarrhea, burns.",
+                category: "Volume"
+            },
+            {
+                term: "ECV Excess",
+                definition: "Gain of sodium and water in equal proportions leading to increased volume with normal osmolality. Results in edema. Think: heart failure, cirrhosis, renal failure.",
+                category: "Volume"
+            },
+            {
+                term: "Hypernatremia",
+                definition: "Na⁺ >145 mEq/L. Water deficit! Brain cells shrink causing neurological symptoms. Think: diabetes insipidus, osmotic diuresis, lack of water access.",
+                category: "Osmolality"
+            },
+            {
+                term: "Hyponatremia",
+                definition: "Na⁺ <136 mEq/L. Water excess! Brain cells swell causing cerebral edema. Think: SIADH, psychogenic polydipsia, hypotonic IV fluids.",
+                category: "Osmolality"
+            },
+            {
+                term: "Hypokalemia",
+                definition: "K⁺ <3.5 mEq/L. Hyperpolarization decreases cell excitability. Causes: diuretics, vomiting, diarrhea, alkalosis. Risk: cardiac arrhythmias.",
+                category: "Electrolytes"
+            },
+            {
+                term: "Hyperkalemia",
+                definition: "K⁺ >5.0 mEq/L. Depolarization impairs repolarization. Causes: renal failure, acidosis, cell lysis. DANGER: life-threatening arrhythmias!",
+                category: "Electrolytes"
+            },
+            {
+                term: "Hypocalcemia",
+                definition: "Ca²⁺ <9.0 mg/dL. Increases neuron excitability causing tetany and spasms. Think: vitamin D deficiency, hypoparathyroidism.",
+                category: "Electrolytes"
+            },
+            {
+                term: "Hypercalcemia",
+                definition: "Ca²⁺ >10.5 mg/dL. Decreases neuromuscular excitability causing lethargy. Think: hyperparathyroidism, immobility, malignancy.",
+                category: "Electrolytes"
+            },
+            {
+                term: "RAAS Activation",
+                definition: "Decreased renal perfusion triggers Renin-Angiotensin-Aldosterone System to retain sodium and water, increasing blood volume and pressure.",
+                category: "Compensation"
+            },
+            {
+                term: "Clinical Dehydration",
+                definition: "Combined ECV deficit + hypernatremia. Greater water loss than sodium loss causes hypovolemia AND cellular dehydration. Double trouble!",
+                category: "Combined"
+            }
+        ];
+        
+        const quizQuestions = [
+            {
+                question: "A patient presents with tachycardia, decreased urine output, and elevated BUN (>20 mg/dL). What condition do they likely have?",
+                options: ["ECV Deficit", "ECV Excess", "Hypernatremia", "Hyponatremia"],
+                correct: 0,
+                explanation: "ECV deficit causes decreased circulating volume, triggering tachycardia and reduced renal perfusion (elevated BUN). The body is trying to conserve what little volume it has!"
+            },
+            {
+                question: "Which imbalance causes brain cells to SWELL?",
+                options: ["Hypernatremia", "Hyponatremia", "Hyperkalemia", "Hypercalcemia"],
+                correct: 1,
+                explanation: "Hyponatremia makes ECF hypotonic, so water moves INTO cells, causing them to swell. This is especially dangerous in the brain (cerebral edema)!"
+            },
+            {
+                question: "A patient in renal failure develops peaked T-waves on ECG. What electrolyte imbalance is most likely?",
+                options: ["Hypokalemia", "Hyperkalemia", "Hypocalcemia", "Hypermagnesemia"],
+                correct: 1,
+                explanation: "Hyperkalemia causes depolarization and impaired repolarization, leading to peaked T-waves and potentially fatal arrhythmias. Renal failure prevents K⁺ excretion!"
+            },
+            {
+                question: "What happens in acidosis regarding potassium?",
+                options: ["K⁺ shifts into cells", "K⁺ shifts out of cells", "No effect on K⁺", "K⁺ is excreted"],
+                correct: 1,
+                explanation: "In acidosis, H⁺ moves into cells and K⁺ moves OUT to maintain electroneutrality. This can cause hyperkalemia even if total body K⁺ is normal!"
+            },
+            {
+                question: "A patient with hypoparathyroidism is at risk for which electrolyte imbalance?",
+                options: ["Hypercalcemia", "Hypocalcemia", "Hyperphosphatemia", "Both B and C"],
+                correct: 3,
+                explanation: "Without PTH, calcium isn't released from bone (hypocalcemia) and phosphate isn't excreted (hyperphosphatemia). They have an inverse relationship!"
+            },
+            {
+                question: "Which patient population has the HIGHEST metabolic rate and fluid turnover?",
+                options: ["Infants", "Teenagers", "Adults", "Older adults"],
+                correct: 0,
+                explanation: "Infants have higher metabolic rates and proportionally more body water, making them especially vulnerable to rapid dehydration!"
+            },
+            {
+                question: "A chronic alcoholic presents with tremors and hyperreflexia. Which electrolyte is likely low?",
+                options: ["Potassium", "Calcium", "Magnesium", "Phosphate"],
+                correct: 2,
+                explanation: "Alcoholism commonly causes hypomagnesemia, which increases acetylcholine release causing hyperexcitability, tremors, and potentially arrhythmias!"
+            },
+            {
+                question: "What lab finding would you expect with ECV excess?",
+                options: ["Increased hematocrit", "Decreased BUN", "High specific gravity", "Elevated sodium"],
+                correct: 1,
+                explanation: "ECV excess causes hemodilution, decreasing both hematocrit and BUN (<10 mg/dL). Everything gets diluted in the excess fluid!"
+            },
+            {
+                question: "Which hormone increases with ECV excess to counteract fluid overload?",
+                options: ["Aldosterone", "ADH", "ANP/BNP", "PTH"],
+                correct: 2,
+                explanation: "ANP and BNP are released by the heart in response to stretch from volume overload. They promote sodium and water excretion to reduce volume!"
+            },
+            {
+                question: "A patient recovering from DKA develops muscle weakness and respiratory issues. What's the likely cause?",
+                options: ["Hyperkalemia", "Hypophosphatemia", "Hypernatremia", "Hypercalcemia"],
+                correct: 1,
+                explanation: "During DKA recovery, glucose and insulin drive phosphate into cells, causing hypophosphatemia. Without phosphate, ATP production drops, causing weakness!"
+            }
+        ];
+        
+        const scenarios = [
+            {
+                title: "🏃‍♂️ Marathon Runner Collapse",
+                scenario: "A marathon runner collapses after drinking only water during a 4-hour race. They're confused and having a seizure.",
+                question: "What happened?",
+                answer: "Hyponatremia! They lost sodium through sweat but only replaced water, diluting their sodium. Brain cells swelled causing cerebral edema and seizures. They needed electrolyte replacement, not just water!"
+            },
+            {
+                title: "🔥 Burn Victim",
+                scenario: "A burn patient has tachycardia, low BP, and decreased urine output. Hematocrit is 52% and BUN is 28 mg/dL.",
+                question: "What's the primary problem?",
+                answer: "ECV Deficit! Burns cause massive fluid loss from damaged capillaries. The elevated hematocrit and BUN indicate hemoconcentration. They need aggressive fluid resuscitation!"
+            },
+            {
+                title: "💊 Diuretic Overdose",
+                scenario: "An elderly patient on furosemide develops muscle cramps, weakness, and an abnormal ECG showing flat T-waves.",
+                question: "Which electrolyte is affected?",
+                answer: "Hypokalemia! Loop diuretics like furosemide cause significant potassium loss. Flat T-waves indicate hypokalemia. They need potassium replacement and possibly a reduced diuretic dose!"
+            },
+            {
+                title: "🏥 SIADH Patient",
+                scenario: "A patient with small cell lung cancer has Na⁺ of 120 mEq/L, normal volume status, and concentrated urine despite low serum osmolality.",
+                question: "What's going on?",
+                answer: "SIADH (Syndrome of Inappropriate ADH)! Excess ADH causes water retention without sodium retention, diluting the serum. Treatment includes fluid restriction and possibly hypertonic saline!"
+            },
+            {
+                title: "🩺 Tumor Lysis Syndrome",
+                scenario: "A chemotherapy patient suddenly develops hyperkalemia, hyperphosphatemia, and hypocalcemia.",
+                question: "What's the mechanism?",
+                answer: "Tumor lysis syndrome! Massive cancer cell death releases intracellular contents (K⁺ and phosphate). High phosphate binds calcium, causing hypocalcemia. This is a medical emergency requiring aggressive management!"
+            }
+        ];
+        
+        function FlashcardMode() {
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [isFlipped, setIsFlipped] = useState(false);
+            const [filter, setFilter] = useState("All");
+            
+            const filteredCards = filter === "All" 
+                ? flashcardsData 
+                : flashcardsData.filter(card => card.category === filter);
+            
+            const currentCard = filteredCards[currentIndex];
+            
+            const handleNext = () => {
+                setIsFlipped(false);
+                setCurrentIndex((prev) => (prev + 1) % filteredCards.length);
+            };
+            
+            const handlePrevious = () => {
+                setIsFlipped(false);
+                setCurrentIndex((prev) => (prev - 1 + filteredCards.length) % filteredCards.length);
+            };
+            
+            return (
+                <div className="content-card">
+                    <div style={{marginBottom: "20px", textAlign: "center"}}>
+                        <select 
+                            value={filter} 
+                            onChange={(e) => {
+                                setFilter(e.target.value);
+                                setCurrentIndex(0);
+                                setIsFlipped(false);
+                            }}
+                            style={{
+                                padding: "10px 20px",
+                                fontSize: "16px",
+                                borderRadius: "10px",
+                                border: "2px solid #667eea",
+                                cursor: "pointer"
+                            }}
+                        >
+                            <option>All</option>
+                            <option>Volume</option>
+                            <option>Osmolality</option>
+                            <option>Electrolytes</option>
+                            <option>Compensation</option>
+                            <option>Combined</option>
+                        </select>
+                    </div>
+                    
+                    <div className="progress-bar">
+                        <div 
+                            className="progress-fill" 
+                            style={{width: `${((currentIndex + 1) / filteredCards.length) * 100}%`}}
+                        />
+                    </div>
+                    
+                    <p style={{textAlign: "center", marginBottom: "20px", color: "#718096"}}>
+                        Card {currentIndex + 1} of {filteredCards.length}
+                    </p>
+                    
+                    <div 
+                        className={`flashcard ${isFlipped ? 'flipped' : ''}`}
+                        onClick={() => setIsFlipped(!isFlipped)}
+                    >
+                        <div className="flashcard-content">
+                            {!isFlipped ? (
+                                <>
+                                    <h2>{currentCard.term}</h2>
+                                    <p style={{fontSize: "1em", opacity: 0.7, marginTop: "20px"}}>
+                                        Click to reveal definition 👆
+                                    </p>
+                                </>
+                            ) : (
+                                <>
+                                    <h2 style={{fontSize: "1.5em"}}>{currentCard.term}</h2>
+                                    <p>{currentCard.definition}</p>
+                                    <div className="badge badge-normal" style={{marginTop: "20px"}}>
+                                        {currentCard.category}
+                                    </div>
+                                </>
+                            )}
+                        </div>
+                    </div>
+                    
+                    <div className="controls">
+                        <button className="btn btn-secondary" onClick={handlePrevious}>
+                            ← Previous
+                        </button>
+                        <button className="btn btn-primary" onClick={handleNext}>
+                            Next →
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+        
+        function QuizMode() {
+            const [currentQuestion, setCurrentQuestion] = useState(0);
+            const [selectedAnswer, setSelectedAnswer] = useState(null);
+            const [showExplanation, setShowExplanation] = useState(false);
+            const [score, setScore] = useState(0);
+            const [quizComplete, setQuizComplete] = useState(false);
+            
+            const question = quizQuestions[currentQuestion];
+            
+            const handleAnswer = (index) => {
+                if (selectedAnswer !== null) return;
+                
+                setSelectedAnswer(index);
+                setShowExplanation(true);
+                
+                if (index === question.correct) {
+                    setScore(score + 1);
+                }
+            };
+            
+            const handleNext = () => {
+                if (currentQuestion < quizQuestions.length - 1) {
+                    setCurrentQuestion(currentQuestion + 1);
+                    setSelectedAnswer(null);
+                    setShowExplanation(false);
+                } else {
+                    setQuizComplete(true);
+                }
+            };
+            
+            const resetQuiz = () => {
+                setCurrentQuestion(0);
+                setSelectedAnswer(null);
+                setShowExplanation(false);
+                setScore(0);
+                setQuizComplete(false);
+            };
+            
+            if (quizComplete) {
+                const percentage = Math.round((score / quizQuestions.length) * 100);
+                return (
+                    <div className="content-card" style={{textAlign: "center"}}>
+                        <h2 style={{fontSize: "2.5em", marginBottom: "20px"}}>🎉 Quiz Complete!</h2>
+                        <div className="score-badge" style={{fontSize: "1.5em", display: "block", margin: "20px auto"}}>
+                            Score: {score} / {quizQuestions.length} ({percentage}%)
+                        </div>
+                        <p style={{fontSize: "1.2em", margin: "20px 0", color: "#4a5568"}}>
+                            {percentage >= 90 ? "Outstanding! You're ready for the exam! 🌟" :
+                             percentage >= 70 ? "Great job! Review the ones you missed. 👍" :
+                             "Keep studying! You'll get there! 💪"}
+                        </p>
+                        <button className="btn btn-primary" onClick={resetQuiz} style={{marginTop: "20px"}}>
+                            Try Again
+                        </button>
+                    </div>
+                );
+            }
+            
+            return (
+                <div className="content-card">
+                    <div className="progress-bar">
+                        <div 
+                            className="progress-fill" 
+                            style={{width: `${((currentQuestion + 1) / quizQuestions.length) * 100}%`}}
+                        />
+                    </div>
+                    
+                    <div style={{display: "flex", justifyContent: "space-between", marginBottom: "20px"}}>
+                        <span style={{color: "#718096"}}>
+                            Question {currentQuestion + 1} of {quizQuestions.length}
+                        </span>
+                        <span className="score-badge">
+                            Score: {score}
+                        </span>
+                    </div>
+                    
+                    <h2 style={{fontSize: "1.5em", marginBottom: "30px", color: "#2d3748"}}>
+                        {question.question}
+                    </h2>
+                    
+                    <div>
+                        {question.options.map((option, index) => (
+                            <div
+                                key={index}
+                                className={`quiz-option ${
+                                    selectedAnswer !== null && index === question.correct ? 'correct' :
+                                    selectedAnswer === index && index !== question.correct ? 'incorrect' : ''
+                                }`}
+                                onClick={() => handleAnswer(index)}
+                                style={{pointerEvents: selectedAnswer !== null ? 'none' : 'auto'}}
+                            >
+                                {option}
+                            </div>
+                        ))}
+                    </div>
+                    
+                    {showExplanation && (
+                        <div style={{
+                            marginTop: "30px",
+                            padding: "20px",
+                            background: "#f7fafc",
+                            borderRadius: "10px",
+                            borderLeft: "4px solid #667eea"
+                        }}>
+                            <h3 style={{marginBottom: "10px", color: "#2d3748"}}>
+                                {selectedAnswer === question.correct ? "✓ Correct!" : "✗ Not quite..."}
+                            </h3>
+                            <p style={{lineHeight: "1.6", color: "#4a5568"}}>
+                                {question.explanation}
+                            </p>
+                        </div>
+                    )}
+                    
+                    {showExplanation && (
+                        <button 
+                            className="btn btn-primary" 
+                            onClick={handleNext}
+                            style={{marginTop: "20px", width: "100%"}}
+                        >
+                            {currentQuestion < quizQuestions.length - 1 ? "Next Question →" : "See Results"}
+                        </button>
+                    )}
+                </div>
+            );
+        }
+        
+        function ElectrolyteReference() {
+            const electrolytes = [
+                {
+                    name: "Potassium (K⁺)",
+                    normal: "3.5 - 5.0 mEq/L",
+                    emoji: "⚡",
+                    low: {
+                        name: "Hypokalemia",
+                        causes: "Diuretics, vomiting, diarrhea, alkalosis",
+                        effect: "Hyperpolarization → ↓ excitability",
+                        danger: "Arrhythmias, muscle weakness"
+                    },
+                    high: {
+                        name: "Hyperkalemia",
+                        causes: "Renal failure, acidosis, cell lysis",
+                        effect: "Depolarization → impaired repolarization",
+                        danger: "LIFE-THREATENING arrhythmias!"
+                    }
+                },
+                {
+                    name: "Calcium (Ca²⁺)",
+                    normal: "9.0 - 10.5 mg/dL",
+                    emoji: "🦴",
+                    low: {
+                        name: "Hypocalcemia",
+                        causes: "Vitamin D deficiency, hypoparathyroidism",
+                        effect: "↑ neuron excitability",
+                        danger: "Tetany, spasms, seizures"
+                    },
+                    high: {
+                        name: "Hypercalcemia",
+                        causes: "Hyperparathyroidism, malignancy, immobility",
+                        effect: "↓ neuromuscular excitability",
+                        danger: "Lethargy, cardiac effects, kidney stones"
+                    }
+                },
+                {
+                    name: "Magnesium (Mg²⁺)",
+                    normal: "1.3 - 2.1 mEq/L",
+                    emoji: "🧲",
+                    low: {
+                        name: "Hypomagnesemia",
+                        causes: "Alcoholism, malnutrition, diuretics",
+                        effect: "↑ acetylcholine release",
+                        danger: "Hyperexcitability, tremors, arrhythmias"
+                    },
+                    high: {
+                        name: "Hypermagnesemia",
+                        causes: "Renal failure, Mg²⁺-containing meds",
+                        effect: "Depressed neuromuscular transmission",
+                        danger: "Hypotension, bradycardia, respiratory depression"
+                    }
+                },
+                {
+                    name: "Phosphate (PO₄³⁻)",
+                    normal: "2.7 - 4.5 mg/dL",
+                    emoji: "🔋",
+                    low: {
+                        name: "Hypophosphatemia",
+                        causes: "Malnutrition, alcohol withdrawal, DKA recovery",
+                        effect: "↓ ATP production",
+                        danger: "Muscle weakness, respiratory failure"
+                    },
+                    high: {
+                        name: "Hyperphosphatemia",
+                        causes: "Renal failure, tumor lysis",
+                        effect: "Binds Ca²⁺ → hypocalcemia",
+                        danger: "Neuromuscular irritability, tetany"
+                    }
+                }
+            ];
+            
+            return (
+                <div className="content-card">
+                    <h2 style={{textAlign: "center", marginBottom: "30px", fontSize: "2em"}}>
+                        ⚗️ Electrolyte Quick Reference
+                    </h2>
+                    
+                    {electrolytes.map((electrolyte, index) => (
+                        <div key={index} className="electrolyte-card">
+                            <h3>
+                                {electrolyte.emoji} {electrolyte.name}
+                                <span className="badge badge-normal" style={{marginLeft: "10px"}}>
+                                    Normal: {electrolyte.normal}
+                                </span>
+                            </h3>
+                            
+                            <div style={{display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", marginTop: "20px"}}>
+                                <div style={{padding: "15px", background: "rgba(99, 179, 237, 0.2)", borderRadius: "10px"}}>
+                                    <h4 style={{color: "#2c5282", marginBottom: "10px"}}>
+                                        <span className="badge badge-low">LOW</span> {electrolyte.low.name}
+                                    </h4>
+                                    <p><strong>Causes:</strong> {electrolyte.low.causes}</p>
+                                    <p><strong>Effect:</strong> {electrolyte.low.effect}</p>
+                                    <p><strong>⚠️ Danger:</strong> {electrolyte.low.danger}</p>
+                                </div>
+                                
+                                <div style={{padding: "15px", background: "rgba(252, 129, 129, 0.2)", borderRadius: "10px"}}>
+                                    <h4 style={{color: "#742a2a", marginBottom: "10px"}}>
+                                        <span className="badge badge-high">HIGH</span> {electrolyte.high.name}
+                                    </h4>
+                                    <p><strong>Causes:</strong> {electrolyte.high.causes}</p>
+                                    <p><strong>Effect:</strong> {electrolyte.high.effect}</p>
+                                    <p><strong>⚠️ Danger:</strong> {electrolyte.high.danger}</p>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                    
+                    <div style={{marginTop: "30px", padding: "20px", background: "#fef5e7", borderRadius: "10px"}}>
+                        <h3 style={{marginBottom: "15px"}}>💡 Key Relationships to Remember:</h3>
+                        <ul style={{lineHeight: "2"}}>
+                            <li><strong>Calcium & Phosphate:</strong> Inverse relationship (when one goes up, other goes down)</li>
+                            <li><strong>K⁺ & pH:</strong> Acidosis pushes K⁺ OUT of cells; Alkalosis pushes K⁺ IN</li>
+                            <li><strong>Magnesium:</strong> Required for K⁺ and Ca²⁺ balance; low Mg can cause low K⁺ and Ca²⁺</li>
+                            <li><strong>PTH:</strong> Increases Ca²⁺, decreases PO₄³⁻</li>
+                        </ul>
+                    </div>
+                </div>
+            );
+        }
+        
+        function ClinicalScenarios() {
+            const [currentScenario, setCurrentScenario] = useState(0);
+            const [showAnswer, setShowAnswer] = useState(false);
+            
+            const scenario = scenarios[currentScenario];
+            
+            const handleNext = () => {
+                setShowAnswer(false);
+                setCurrentScenario((prev) => (prev + 1) % scenarios.length);
+            };
+            
+            const handlePrevious = () => {
+                setShowAnswer(false);
+                setCurrentScenario((prev) => (prev - 1 + scenarios.length) % scenarios.length);
+            };
+            
+            return (
+                <div className="content-card">
+                    <h2 style={{textAlign: "center", marginBottom: "30px", fontSize: "2em"}}>
+                        🏥 Clinical Case Studies
+                    </h2>
+                    
+                    <p style={{textAlign: "center", marginBottom: "20px", color: "#718096"}}>
+                        Case {currentScenario + 1} of {scenarios.length}
+                    </p>
+                    
+                    <div className="scenario-card">
+                        <h3 style={{fontSize: "1.8em", marginBottom: "20px", color: "#2d3748"}}>
+                            {scenario.title}
+                        </h3>
+                        
+                        <div style={{
+                            padding: "20px",
+                            background: "white",
+                            borderRadius: "10px",
+                            marginBottom: "20px"
+                        }}>
+                            <p style={{fontSize: "1.1em", lineHeight: "1.8", marginBottom: "20px"}}>
+                                {scenario.scenario}
+                            </p>
+                            <h4 style={{color: "#667eea", fontSize: "1.2em"}}>
+                                🤔 {scenario.question}
+                            </h4>
+                        </div>
+                        
+                        {!showAnswer ? (
+                            <button 
+                                className="btn btn-primary" 
+                                onClick={() => setShowAnswer(true)}
+                                style={{width: "100%", fontSize: "1.1em"}}
+                            >
+                                Reveal Answer 🔍
+                            </button>
+                        ) : (
+                            <div style={{
+                                padding: "20px",
+                                background: "white",
+                                borderRadius: "10px",
+                                borderLeft: "5px solid #48bb78"
+                            }}>
+                                <h4 style={{color: "#2f855a", marginBottom: "15px", fontSize: "1.2em"}}>
+                                    ✓ Answer:
+                                </h4>
+                                <p style={{fontSize: "1.1em", lineHeight: "1.8"}}>
+                                    {scenario.answer}
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                    
+                    <div className="controls">
+                        <button className="btn btn-secondary" onClick={handlePrevious}>
+                            ← Previous Case
+                        </button>
+                        <button className="btn btn-primary" onClick={handleNext}>
+                            Next Case →
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+        
+        function StudyGuideApp() {
+            const [activeMode, setActiveMode] = useState('flashcards');
+            
+            return (
+                <div className="app-container">
+                    <div className="header">
+                        <h1>🧠 Fluid & Electrolyte Mastery</h1>
+                        <p style={{fontSize: "1.2em", opacity: 0.9}}>
+                            Pathophysiology & Pharmacology I Study Tool
+                        </p>
+                    </div>
+                    
+                    <div className="nav-buttons">
+                        <button 
+                            className={`nav-btn ${activeMode === 'flashcards' ? 'active' : ''}`}
+                            onClick={() => setActiveMode('flashcards')}
+                        >
+                            🃏 Flashcards
+                        </button>
+                        <button 
+                            className={`nav-btn ${activeMode === 'quiz' ? 'active' : ''}`}
+                            onClick={() => setActiveMode('quiz')}
+                        >
+                            📝 Quiz Mode
+                        </button>
+                        <button 
+                            className={`nav-btn ${activeMode === 'reference' ? 'active' : ''}`}
+                            onClick={() => setActiveMode('reference')}
+                        >
+                            ⚗️ Electrolyte Guide
+                        </button>
+                        <button 
+                            className={`nav-btn ${activeMode === 'scenarios' ? 'active' : ''}`}
+                            onClick={() => setActiveMode('scenarios')}
+                        >
+                            🏥 Clinical Cases
+                        </button>
+                    </div>
+                    
+                    {activeMode === 'flashcards' && <FlashcardMode />}
+                    {activeMode === 'quiz' && <QuizMode />}
+                    {activeMode === 'reference' && <ElectrolyteReference />}
+                    {activeMode === 'scenarios' && <ClinicalScenarios />}
+                    
+                    <div style={{
+                        textAlign: "center",
+                        color: "white",
+                        marginTop: "30px",
+                        opacity: 0.9,
+                        fontSize: "0.9em"
+                    }}>
+                        <p>💪 Study smart, not just hard! You've got this!</p>
+                        <p style={{marginTop: "10px"}}>
+                            Tip: Use all modes for comprehensive learning ✨
+                        </p>
+                    </div>
+                </div>
+            );
+        }
+        
+        ReactDOM.render(<StudyGuideApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nursing Assessment Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            padding: 30px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #0369a1;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        
+        .category-section {
+            background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 8px solid;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .category-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .weight-changes {
+            border-left-color: #f59e0b;
+            background: linear-gradient(135deg, #fef3c7 0%, #ffffff 100%);
+        }
+        
+        .vascular-volume {
+            border-left-color: #dc2626;
+            background: linear-gradient(135deg, #fee2e2 0%, #ffffff 100%);
+        }
+        
+        .interstitial-volume {
+            border-left-color: #3b82f6;
+            background: linear-gradient(135deg, #dbeafe 0%, #ffffff 100%);
+        }
+        
+        .behavior-consciousness {
+            border-left-color: #8b5cf6;
+            background: linear-gradient(135deg, #ede9fe 0%, #ffffff 100%);
+        }
+        
+        .cardiac-respiratory {
+            border-left-color: #ec4899;
+            background: linear-gradient(135deg, #fce7f3 0%, #ffffff 100%);
+        }
+        
+        .neuromuscular {
+            border-left-color: #10b981;
+            background: linear-gradient(135deg, #d1fae5 0%, #ffffff 100%);
+        }
+        
+        .gastrointestinal {
+            border-left-color: #f97316;
+            background: linear-gradient(135deg, #ffedd5 0%, #ffffff 100%);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid rgba(0,0,0,0.1);
+        }
+        
+        .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            margin-right: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .weight-changes .icon {
+            background: #f59e0b;
+        }
+        
+        .vascular-volume .icon {
+            background: #dc2626;
+        }
+        
+        .interstitial-volume .icon {
+            background: #3b82f6;
+        }
+        
+        .behavior-consciousness .icon {
+            background: #8b5cf6;
+        }
+        
+        .cardiac-respiratory .icon {
+            background: #ec4899;
+        }
+        
+        .neuromuscular .icon {
+            background: #10b981;
+        }
+        
+        .gastrointestinal .icon {
+            background: #f97316;
+        }
+        
+        .category-title {
+            flex: 1;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #1a202c;
+        }
+        
+        .assessment-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .assessment-item:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+        
+        .assessment-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+        
+        .finding-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f9fafb;
+            border-radius: 8px;
+            align-items: start;
+        }
+        
+        .finding-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .finding {
+            color: #374151;
+            font-weight: 500;
+        }
+        
+        .finding-icon {
+            margin-right: 8px;
+        }
+        
+        .imbalance {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .imbalance-tag {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+            white-space: nowrap;
+        }
+        
+        .deficit-tag {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+        }
+        
+        .excess-tag {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+        }
+        
+        .electrolyte-tag {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            box-shadow: 0 2px 6px rgba(139, 92, 246, 0.3);
+        }
+        
+        .acidbase-tag {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            box-shadow: 0 2px 6px rgba(236, 72, 153, 0.3);
+        }
+        
+        .subcategory {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .subcategory-title {
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .legend {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #0ea5e9;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .legend h3 {
+            color: #075985;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            text-align: center;
+        }
+        
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 6px solid #f59e0b;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tip-box h3 {
+            color: #92400e;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .tip-box ul {
+            margin-left: 25px;
+            color: #451a03;
+        }
+        
+        .tip-box li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .category-section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .finding-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .legend-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🩺 Focused Nursing Assessments</h1>
+        <p class="subtitle">For Patients With Fluid, Electrolyte, and Acid-Base Imbalances</p>
+        
+        <!-- BODY WEIGHT CHANGES -->
+        <div class="category-section weight-changes">
+            <div class="category-header">
+                <div class="icon">⚖️</div>
+                <div class="category-title">Body Weight Changes From Previous Day</div>
+            </div>
+            
+            <div class="assessment-item">
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">📉</span> <strong>Loss of 1 kg (2.2 lb) or more in 24 hours for adults</strong>
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag deficit-tag">ECV Deficit</span>
+                    </div>
+                </div>
+                
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">📈</span> <strong>Gain of 1 kg (2.2 lb) or more in 24 hours for adults</strong>
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag excess-tag">ECV Excess</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CLINICAL MARKERS OF VASCULAR VOLUME -->
+        <div class="category-section vascular-volume">
+            <div class="category-header">
+                <div class="icon">🩸</div>
+                <div class="category-title">Clinical Markers of Vascular Volume</div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Blood Pressure</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">⬇️</span> Hypotension or orthostatic hypotension
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag deficit-tag">ECV Deficit</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">😵</span> Light-headedness on sitting upright or standing
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag deficit-tag">ECV Deficit</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Pulse Rate and Character</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">💓</span> Rapid, thready pulse
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag deficit-tag">ECV Deficit</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">💪</span> Bounding pulse
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag excess-tag">ECV Excess</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Fullness of Neck Veins</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">⬇️</span> Flat or collapsing with inhalation when supine
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag deficit-tag">ECV Deficit</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">⬆️</span> Full or distended when upright or semi-upright
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag excess-tag">ECV Excess</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Other Assessments of Vascular Volume</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🖐️</span> <strong>Capillary refill:</strong> Sluggish
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag deficit-tag">ECV Deficit</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🫁</span> <strong>Lung auscultation, dependent lobe:</strong> Crackles or rhonchi with progressive dyspnea
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag excess-tag">ECV Excess</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">💧</span> <strong>Urine output:</strong> Small volume of dark yellow urine
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag deficit-tag">ECV Deficit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CLINICAL MARKERS OF INTERSTITIAL VOLUME -->
+        <div class="category-section interstitial-volume">
+            <div class="category-header">
+                <div class="icon">💦</div>
+                <div class="category-title">Clinical Markers of Interstitial Volume</div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Inspection and Palpation</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🦶</span> <strong>Presence of edema:</strong> Present in dependent areas (ankles or sacrum) and possibly fingers or around eyes
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag excess-tag">ECV Excess</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">👄</span> <strong>Mucous membranes:</strong> Dry between cheek and gum, decreased or absent tearing
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag deficit-tag">ECV Deficit</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🤏</span> <strong>Skin turgor:</strong> Pinched skin fails to return to normal position within 3 seconds
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag deficit-tag">ECV Deficit</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🥤</span> <strong>Presence of thirst:</strong> Thirst present
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hypernatremia</span>
+                        <span class="imbalance-tag deficit-tag">Severe ECV Deficit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BEHAVIOR AND LEVEL OF CONSCIOUSNESS -->
+        <div class="category-section behavior-consciousness">
+            <div class="category-header">
+                <div class="icon">🧠</div>
+                <div class="category-title">Behavior and Level of Consciousness</div>
+            </div>
+            
+            <div class="assessment-item">
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">😰</span> Restlessness and mild confusion
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag deficit-tag">Severe ECV Deficit</span>
+                    </div>
+                </div>
+                
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">😴</span> <strong>Decreased level of consciousness</strong> (lethargy, confusion, coma)
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hyponatremia</span>
+                        <span class="imbalance-tag electrolyte-tag">Hypernatremia</span>
+                        <span class="imbalance-tag electrolyte-tag">Hypercalcemia</span>
+                        <span class="imbalance-tag acidbase-tag">Acid-Base Imbalances</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CARDIAC AND RESPIRATORY SIGNS -->
+        <div class="category-section cardiac-respiratory">
+            <div class="category-header">
+                <div class="icon">❤️</div>
+                <div class="category-title">Cardiac and Respiratory Signs</div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Pulse Rhythm and ECG</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">📊</span> Irregular pulse and ECG changes
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">K+</span>
+                        <span class="imbalance-tag electrolyte-tag">Ca2+</span>
+                        <span class="imbalance-tag electrolyte-tag">Mg2+</span>
+                        <span class="imbalance-tag acidbase-tag">Acid-Base Imbalances</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Rate and Depth of Respirations</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">⬆️</span> <strong>Increased rate and depth</strong>
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag acidbase-tag">Metabolic Acidosis (compensatory)</span>
+                        <span class="imbalance-tag acidbase-tag">Respiratory Alkalosis (cause)</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">⬇️</span> <strong>Decreased rate and depth</strong>
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag acidbase-tag">Metabolic Alkalosis (compensatory)</span>
+                        <span class="imbalance-tag acidbase-tag">Respiratory Acidosis (cause)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NEUROMUSCULAR MARKERS -->
+        <div class="category-section neuromuscular">
+            <div class="category-header">
+                <div class="icon">💪</div>
+                <div class="category-title">Neuromuscular Markers</div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Muscle Strength Bilaterally (especially quadriceps muscles)</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">⚠️</span> Muscle weakness
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hypokalemia</span>
+                        <span class="imbalance-tag electrolyte-tag">Hyperkalemia</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Reflexes and Sensations</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">⬇️</span> <strong>Decreased deep tendon reflexes</strong>
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hypercalcemia</span>
+                        <span class="imbalance-tag electrolyte-tag">Hypermagnesemia</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">⚡</span> <strong>Hyperactive reflexes,</strong> muscle twitching and cramps, tetany
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hypocalcemia</span>
+                        <span class="imbalance-tag electrolyte-tag">Hypomagnesemia</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🔢</span> <strong>Numbness, tingling</strong> in fingertips, around mouth
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hypocalcemia</span>
+                        <span class="imbalance-tag electrolyte-tag">Hypomagnesemia</span>
+                        <span class="imbalance-tag acidbase-tag">Respiratory Alkalosis</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🤲</span> <strong>Muscle cramps, tetany</strong>
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hypocalcemia</span>
+                        <span class="imbalance-tag electrolyte-tag">Hypomagnesemia</span>
+                        <span class="imbalance-tag acidbase-tag">Respiratory Alkalosis</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🫨</span> Tremors
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hypomagnesemia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- GASTROINTESTINAL SIGNS -->
+        <div class="category-section gastrointestinal">
+            <div class="category-header">
+                <div class="icon">🫃</div>
+                <div class="category-title">Gastrointestinal Signs</div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Inspection and Auscultation</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🎈</span> Abdominal distention
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hypokalemia</span>
+                        <span class="imbalance-tag">Third-spacing of fluid</span>
+                    </div>
+                </div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🔇</span> Decreased bowel sounds
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hypokalemia</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subcategory">
+                <div class="subcategory-title">Motility</div>
+                <div class="finding-row">
+                    <div class="finding">
+                        <span class="finding-icon">🚫</span> Constipation
+                    </div>
+                    <div class="imbalance">
+                        <span class="imbalance-tag electrolyte-tag">Hypokalemia</span>
+                        <span class="imbalance-tag electrolyte-tag">Hypercalcemia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- LEGEND -->
+        <div class="legend">
+            <h3>🏷️ Tag Color Legend</h3>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);"></div>
+                    <span><strong>Deficit</strong> (ECV Deficit)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);"></div>
+                    <span><strong>Excess</strong> (ECV Excess)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);"></div>
+                    <span><strong>Electrolyte</strong> Imbalances</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);"></div>
+                    <span><strong>Acid-Base</strong> Imbalances</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TIPS -->
+        <div class="tip-box">
+            <h3>💡 Assessment Tips for Nurses</h3>
+            <ul>
+                <li><strong>Daily weights are crucial:</strong> A change of 1 kg (2.2 lb) in 24 hours indicates significant fluid shift</li>
+                <li><strong>Orthostatic vital signs:</strong> Check BP and HR both supine and standing to assess for ECV deficit</li>
+                <li><strong>Skin turgor:</strong> Best assessed over the sternum or forehead in elderly patients (less affected by age-related skin changes)</li>
+                <li><strong>Edema grading:</strong> Document location and severity (1+ to 4+) in dependent areas</li>
+                <li><strong>ECG monitoring:</strong> Watch for dysrhythmias with K+, Ca2+, and Mg2+ imbalances</li>
+                <li><strong>Neuro checks:</strong> Assess level of consciousness regularly - changes may indicate electrolyte or acid-base problems</li>
+                <li><strong>Respiratory patterns:</strong> Note rate, depth, and effort - can indicate compensation or causation</li>
+                <li><strong>Document trends:</strong> Serial assessments are more valuable than single measurements</li>
+            </ul>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); color: white; border-radius: 10px;">
+            <p style="font-size: 1.1em; margin: 0;">✅ <strong>Remember:</strong> Always correlate clinical findings with laboratory values for accurate assessment!</p>
+        </div>
+    </div>
+</body>
+</html>

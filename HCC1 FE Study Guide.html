@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nursing Fluid & Electrolyte Guide 💧</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .nav-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .nav-btn:not(.active) {
+            background: white;
+            color: #667eea;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .patient-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .patient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .patient-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        .assessment-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .assessment-section h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .intervention-box {
+            background: #f7fafc;
+            border-left: 4px solid #48bb78;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .alert-box {
+            background: #fff5f5;
+            border-left: 4px solid #f56565;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+        
+        .badge-critical {
+            background: #fc8181;
+            color: white;
+        }
+        
+        .badge-high {
+            background: #f6ad55;
+            color: white;
+        }
+        
+        .badge-monitor {
+            background: #4299e1;
+            color: white;
+        }
+        
+        .badge-safety {
+            background: #ed64a6;
+            color: white;
+        }
+        
+        .checklist-item {
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checklist-item:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .checklist-item.checked {
+            background: #c6f6d5;
+            border-color: #48bb78;
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .checkbox.checked {
+            background: #48bb78;
+            border-color: #48bb78;
+            color: white;
+        }
+        
+        .quiz-option {
+            padding: 15px 20px;
+            margin: 10px 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .quiz-option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.correct {
+            background: #48bb78;
+            color: white;
+            border-color: #48bb78;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f56565;
+            color: white;
+            border-color: #f56565;
+        }
+        
+        .score-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .priority-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .priority-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .priority-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .priority-table tr:hover {
+            background: #f7fafc;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            border: none;
+            background: #e2e8f0;
+            color: #4a5568;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #667eea;
+        }
+        
+        .tab:hover:not(.active) {
+            background: #cbd5e0;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+        
+        const imbalancesData = [
+            {
+                id: 'ecv-deficit',
+                name: 'ECV Deficit (Hypovolemia)',
+                category: 'Volume',
+                severity: 'high',
+                assessment: [
+                    'Thirst, dry mucous membranes',
+                    'Poor skin turgor, sunken eyes',
+                    'Flat neck veins',
+                    'Weak, thready pulse; tachycardia',
+                    'Hypotension, orthostatic changes',
+                    'Weight loss',
+                    'Decreased urine output, dark urine',
+                    'Lethargy or confusion (especially elderly)'
+                ],
+                interventions: [
+                    'Monitor I&O, daily weight (1 kg = 1 L fluid)',
+                    'Check vital signs: orthostatic BP, HR',
+                    'Administer isotonic fluids (0.9% NS, LR) as ordered',
+                    'Encourage PO fluids if not contraindicated',
+                    'Implement fall precautions',
+                    'Monitor urine specific gravity'
+                ],
+                safety: 'Fall risk due to hypotension',
+                priority: 'BP, HR, I&O, weight',
+                expectedOutcomes: 'Stable BP/HR, moist mucous membranes, balanced I&O, normal skin turgor'
+            },
+            {
+                id: 'ecv-excess',
+                name: 'ECV Excess (Hypervolemia)',
+                category: 'Volume',
+                severity: 'high',
+                assessment: [
+                    'Weight gain (≥2 lbs/day)',
+                    'Dependent pitting edema',
+                    'Bounding pulse, JVD',
+                    'Crackles/rales in lungs',
+                    'Shortness of breath',
+                    'Increased BP, tachycardia',
+                    'Confusion, restlessness',
+                    'Decreased hematocrit, decreased BUN'
+                ],
+                interventions: [
+                    'Monitor daily weight, I&O, lung sounds',
+                    'Administer diuretics (furosemide) as ordered',
+                    'Elevate HOB, semi-Fowler\'s position',
+                    'Restrict sodium and fluids as prescribed',
+                    'Provide skin care - turn frequently',
+                    'Teach low-sodium diet'
+                ],
+                safety: 'Pulmonary edema risk',
+                priority: 'Lung sounds, edema, weight',
+                expectedOutcomes: 'Decreased edema, clear breath sounds, stable weight, normal BP'
+            },
+            {
+                id: 'hypernatremia',
+                name: 'Hypernatremia (Water Deficit)',
+                category: 'Osmolality',
+                severity: 'critical',
+                assessment: [
+                    'Dry, sticky mucous membranes',
+                    'Flushed skin',
+                    'Thirst (early sign)',
+                    'Oliguria',
+                    'Confusion, agitation',
+                    'Seizures (if severe)',
+                    'Orthostatic hypotension',
+                    'Restlessness, muscle twitching'
+                ],
+                interventions: [
+                    'Administer hypotonic or isotonic fluids slowly (D5W or 0.45% NS)',
+                    'Encourage oral water if alert',
+                    'Monitor neurological status closely',
+                    'Check serum Na⁺ and osmolality',
+                    'Restrict sodium intake',
+                    'Implement seizure precautions if Na⁺ >155'
+                ],
+                safety: 'Seizure risk',
+                priority: 'Neuro status, Na⁺ levels',
+                expectedOutcomes: 'Na⁺ 135-145 mEq/L, moist mucous membranes, normal mentation'
+            },
+            {
+                id: 'hyponatremia',
+                name: 'Hyponatremia (Water Excess)',
+                category: 'Osmolality',
+                severity: 'critical',
+                assessment: [
+                    'Headache, confusion, lethargy',
+                    'Nausea, vomiting',
+                    'Muscle weakness, cramps',
+                    'Seizures, coma (severe)',
+                    'Decreased serum Na⁺',
+                    'Decreased osmolality'
+                ],
+                interventions: [
+                    'If water excess: fluid restriction, loop diuretics',
+                    'If sodium loss: administer hypertonic saline (3% NS) cautiously',
+                    'Monitor neuro status, I&O, weight',
+                    'Implement seizure precautions',
+                    'Monitor for cerebral edema',
+                    'Teach: avoid excessive water intake'
+                ],
+                safety: 'Seizures, cerebral edema',
+                priority: 'Neuro status, Na⁺ levels',
+                expectedOutcomes: 'Normal Na⁺, improved neuro status, balanced fluid intake'
+            },
+            {
+                id: 'hypokalemia',
+                name: 'Hypokalemia (K⁺ <3.5 mEq/L)',
+                category: 'Electrolytes',
+                severity: 'high',
+                assessment: [
+                    'Muscle weakness, cramps',
+                    'Weak pulse',
+                    'Dysrhythmias (flattened T waves)',
+                    'Fatigue',
+                    'Constipation',
+                    'Decreased reflexes'
+                ],
+                interventions: [
+                    'Administer oral or IV potassium (NEVER IV push)',
+                    'Encourage K⁺-rich foods: bananas, oranges, potatoes, spinach',
+                    'Monitor cardiac rhythm and labs',
+                    'Teach: take supplements with food',
+                    'Dilute IV potassium properly'
+                ],
+                safety: 'IV K⁺ must be slow & diluted - cardiac arrest risk',
+                priority: 'Cardiac rhythm, muscle strength',
+                expectedOutcomes: 'K⁺ 3.5-5.0 mEq/L, normal cardiac rhythm, improved muscle strength'
+            },
+            {
+                id: 'hyperkalemia',
+                name: 'Hyperkalemia (K⁺ >5.0 mEq/L)',
+                category: 'Electrolytes',
+                severity: 'critical',
+                assessment: [
+                    'Muscle weakness, paresthesias',
+                    'Peaked T waves on ECG',
+                    'Wide QRS complex',
+                    'Bradycardia',
+                    'Diarrhea'
+                ],
+                interventions: [
+                    'Stop K⁺ intake and supplements immediately',
+                    'Administer loop diuretics',
+                    'Give sodium polystyrene (Kayexalate)',
+                    'Administer insulin + glucose',
+                    'Give calcium gluconate for cardiac protection',
+                    'Continuous cardiac monitoring'
+                ],
+                safety: 'Life-threatening dysrhythmias',
+                priority: 'Cardiac rhythm, ECG',
+                expectedOutcomes: 'K⁺ <5.0 mEq/L, normal cardiac rhythm'
+            },
+            {
+                id: 'hypocalcemia',
+                name: 'Hypocalcemia (Ca²⁺ <9 mg/dL)',
+                category: 'Electrolytes',
+                severity: 'high',
+                assessment: [
+                    'Numbness/tingling (lips, fingers)',
+                    'Muscle cramps, tetany',
+                    'Positive Chvostek\'s sign',
+                    'Positive Trousseau\'s sign',
+                    'Seizures',
+                    'Prolonged QT interval'
+                ],
+                interventions: [
+                    'Administer oral/IV calcium',
+                    'Give Vitamin D supplements',
+                    'Implement seizure precautions',
+                    'Monitor airway (laryngospasm risk)',
+                    'Teach: eat Ca²⁺-rich foods (dairy, sardines, leafy greens)'
+                ],
+                safety: 'Seizures, laryngospasm',
+                priority: 'Chvostek/Trousseau signs, airway',
+                expectedOutcomes: 'Ca²⁺ 9-10.5 mg/dL, no tetany or seizures'
+            },
+            {
+                id: 'hypercalcemia',
+                name: 'Hypercalcemia (Ca²⁺ >10.5 mg/dL)',
+                category: 'Electrolytes',
+                severity: 'monitor',
+                assessment: [
+                    'Lethargy, weakness',
+                    'Decreased reflexes',
+                    'Constipation, nausea',
+                    'Shortened QT interval',
+                    'Kidney stones'
+                ],
+                interventions: [
+                    'Increase fluid intake (3-4 L/day)',
+                    'Promote mobility to prevent bone resorption',
+                    'Administer calcitonin or bisphosphonates',
+                    'Restrict Ca²⁺ intake',
+                    'Monitor ECG and neuro status'
+                ],
+                safety: 'Kidney stones, cardiac effects',
+                priority: 'ECG, neuro status, hydration',
+                expectedOutcomes: 'Ca²⁺ <10.5 mg/dL, normal mental status'
+            },
+            {
+                id: 'hypomagnesemia',
+                name: 'Hypomagnesemia (Mg²⁺ <1.3 mEq/L)',
+                category: 'Electrolytes',
+                severity: 'high',
+                assessment: [
+                    'Tremors, hyperreflexia',
+                    'Muscle cramps',
+                    'Seizures',
+                    'Dysrhythmias (torsades de pointes)',
+                    'Positive Chvostek\'s/Trousseau\'s'
+                ],
+                interventions: [
+                    'Administer magnesium sulfate (IV or oral)',
+                    'Monitor deep tendon reflexes',
+                    'Monitor cardiac rhythm',
+                    'Teach: increase Mg²⁺ foods (nuts, whole grains, leafy greens)',
+                    'Check for concurrent hypokalemia/hypocalcemia'
+                ],
+                safety: 'Seizures, life-threatening arrhythmias',
+                priority: 'DTRs, cardiac rhythm',
+                expectedOutcomes: 'Mg²⁺ 1.3-2.1 mEq/L, normal reflexes, stable rhythm'
+            },
+            {
+                id: 'hypermagnesemia',
+                name: 'Hypermagnesemia (Mg²⁺ >2.1 mEq/L)',
+                category: 'Electrolytes',
+                severity: 'critical',
+                assessment: [
+                    'Lethargy, muscle weakness',
+                    'Decreased DTRs',
+                    'Hypotension',
+                    'Bradycardia',
+                    'Respiratory depression'
+                ],
+                interventions: [
+                    'Stop Mg²⁺ intake (antacids, laxatives)',
+                    'Administer calcium gluconate (antidote)',
+                    'Support airway/breathing',
+                    'Continuous cardiac monitoring',
+                    'Teach: avoid Mg²⁺ meds if renal impairment'
+                ],
+                safety: 'Respiratory arrest',
+                priority: 'DTRs, respiratory rate, HR',
+                expectedOutcomes: 'Mg²⁺ <2.1 mEq/L, adequate respirations'
+            },
+            {
+                id: 'hypophosphatemia',
+                name: 'Hypophosphatemia (PO₄³⁻ <2.7 mg/dL)',
+                category: 'Electrolytes',
+                severity: 'monitor',
+                assessment: [
+                    'Muscle weakness',
+                    'Confusion',
+                    'Bone pain',
+                    'Respiratory failure (severe cases)'
+                ],
+                interventions: [
+                    'Administer phosphate supplements',
+                    'Encourage phosphate-rich foods (dairy, meat, nuts)',
+                    'Monitor for concurrent hypocalcemia',
+                    'Assess respiratory status'
+                ],
+                safety: 'Respiratory failure',
+                priority: 'Respiratory status, muscle strength',
+                expectedOutcomes: 'PO₄³⁻ 2.7-4.5 mg/dL, adequate muscle strength'
+            },
+            {
+                id: 'hyperphosphatemia',
+                name: 'Hyperphosphatemia (PO₄³⁻ >4.5 mg/dL)',
+                category: 'Electrolytes',
+                severity: 'monitor',
+                assessment: [
+                    'Signs of hypocalcemia',
+                    'Tetany',
+                    'Numbness',
+                    'Muscle cramps'
+                ],
+                interventions: [
+                    'Administer phosphate binders (sevelamer, calcium acetate)',
+                    'Restrict high-phosphate foods',
+                    'Treat underlying renal cause',
+                    'Monitor calcium levels closely'
+                ],
+                safety: 'Causes hypocalcemia',
+                priority: 'Calcium levels, tetany signs',
+                expectedOutcomes: 'PO₄³⁻ <4.5 mg/dL, normal calcium'
+            }
+        ];
+        
+        const quizQuestions = [
+            {
+                question: "Your patient has flat neck veins, poor skin turgor, and a BP of 88/56. What's your priority intervention?",
+                options: [
+                    "Administer IV isotonic fluids",
+                    "Restrict fluid intake",
+                    "Give diuretics",
+                    "Elevate the head of bed"
+                ],
+                correct: 0,
+                explanation: "This patient has ECV deficit (hypovolemia). Priority is to restore fluid volume with isotonic fluids like 0.9% NS or LR. Always treat the hypovolemia first!"
+            },
+            {
+                question: "You notice your patient has pitting edema, crackles in the lungs, and gained 3 lbs overnight. What position is best?",
+                options: [
+                    "Flat supine",
+                    "Semi-Fowler's or HOB elevated",
+                    "Trendelenburg",
+                    "Left side-lying"
+                ],
+                correct: 1,
+                explanation: "This is ECV excess (hypervolemia). Elevating the HOB or semi-Fowler's position helps with breathing by reducing fluid pressure on the diaphragm and improving lung expansion."
+            },
+            {
+                question: "A patient's Na⁺ is 120 mEq/L and they're confused. They have SIADH. What intervention is appropriate?",
+                options: [
+                    "Encourage increased water intake",
+                    "Fluid restriction",
+                    "Administer hypotonic saline",
+                    "Give potassium supplements"
+                ],
+                correct: 1,
+                explanation: "SIADH causes hyponatremia from water excess. Fluid restriction is key! The body is holding onto too much water, diluting the sodium."
+            },
+            {
+                question: "You're hanging IV potassium for a hypokalemic patient. What is CRITICAL to remember?",
+                options: [
+                    "Give it as a fast IV push",
+                    "Never give IV push - always dilute and infuse slowly",
+                    "Mix with calcium gluconate",
+                    "Give with insulin"
+                ],
+                correct: 1,
+                explanation: "NEVER give IV potassium as a push! It must always be diluted and infused slowly. Rapid IV potassium can cause cardiac arrest. This is a critical safety point!"
+            },
+            {
+                question: "Your patient has peaked T-waves on ECG and a K⁺ of 6.2 mEq/L. What medication protects the heart?",
+                options: [
+                    "Furosemide",
+                    "Kayexalate",
+                    "Calcium gluconate",
+                    "Insulin and glucose"
+                ],
+                correct: 2,
+                explanation: "Calcium gluconate stabilizes the cardiac membrane and protects the heart from dangerous arrhythmias in hyperkalemia. Give this FIRST for cardiac protection, then treat the hyperkalemia."
+            },
+            {
+                question: "You tap your patient's facial nerve and their face twitches. This is which sign?",
+                options: [
+                    "Trousseau's sign",
+                    "Chvostek's sign",
+                    "Babinski's sign",
+                    "Kernig's sign"
+                ],
+                correct: 1,
+                explanation: "Chvostek's sign! Tapping the facial nerve causes facial twitching. This indicates hypocalcemia (or hypomagnesemia). Trousseau's is when you inflate a BP cuff and the hand spasms."
+            },
+            {
+                question: "An alcoholic patient has tremors and hyperreflexia. Their Mg²⁺ is 0.9 mEq/L. What arrhythmia are they at risk for?",
+                options: [
+                    "Sinus bradycardia",
+                    "First-degree heart block",
+                    "Torsades de pointes",
+                    "Atrial flutter"
+                ],
+                correct: 2,
+                explanation: "Hypomagnesemia puts patients at risk for torsades de pointes, a dangerous polymorphic ventricular tachycardia. Alcoholics commonly have low magnesium!"
+            },
+            {
+                question: "Your patient's Mg²⁺ is 3.5 mEq/L and they have absent DTRs and bradycardia. What's the antidote?",
+                options: [
+                    "Calcium gluconate",
+                    "Sodium bicarbonate",
+                    "Magnesium sulfate",
+                    "Potassium chloride"
+                ],
+                correct: 0,
+                explanation: "Calcium gluconate is the antidote for hypermagnesemia! It reverses the effects of high magnesium. Also stop all Mg-containing meds and support respirations."
+            },
+            {
+                question: "A post-op patient has oliguria and their urine is dark amber. What should you assess?",
+                options: [
+                    "Give more diuretics",
+                    "Check I&O, weight, and signs of hypovolemia",
+                    "Restrict all fluids",
+                    "Increase sodium intake"
+                ],
+                correct: 1,
+                explanation: "Dark, concentrated urine with oliguria suggests hypovolemia/dehydration. Assess for ECV deficit: check I&O, daily weight, skin turgor, vital signs. They likely need fluids, not restriction!"
+            },
+            {
+                question: "You're caring for a renal failure patient. Which electrolyte imbalances are you MOST concerned about?",
+                options: [
+                    "Hypokalemia and hypocalcemia",
+                    "Hyperkalemia and hyperphosphatemia",
+                    "Hyponatremia and hypomagnesemia",
+                    "Hypernatremia and hypercalcemia"
+                ],
+                correct: 1,
+                explanation: "Renal failure patients can't excrete potassium or phosphate effectively, leading to dangerous hyperkalemia and hyperphosphatemia. High phosphate also binds calcium causing hypocalcemia!"
+            }
+        ];
+        
+        const clinicalScenarios = [
+            {
+                title: "🚨 Emergency: Hyperkalemia Code",
+                patient: "68-year-old male, renal failure, K⁺ = 7.2 mEq/L",
+                presentation: "Patient reports muscle weakness and paresthesias. ECG shows peaked T-waves and widened QRS complex. HR 52, irregular rhythm.",
+                question: "What are your immediate priority interventions in order?",
+                answer: "1️⃣ FIRST: Give calcium gluconate IV to stabilize the cardiac membrane (cardiac protection)\n2️⃣ THEN: Insulin + glucose IV to shift K⁺ into cells (temporarily lowers serum K⁺)\n3️⃣ Monitor cardiac rhythm continuously\n4️⃣ Administer loop diuretic or Kayexalate to eliminate K⁺\n5️⃣ Stop all K⁺ intake and supplements\n\nCalcium gluconate doesn't lower K⁺, but it protects the heart from arrhythmias - that's why it goes first!"
+            },
+            {
+                title: "💧 Pulmonary Edema Alert",
+                patient: "72-year-old female with CHF, gained 5 lbs in 2 days",
+                presentation: "Patient in semi-Fowler's position, dyspneic, anxious. Lung sounds reveal crackles bilaterally. JVD present. 3+ pitting edema in lower extremities. SpO₂ 88% on room air.",
+                question: "What are your priority nursing actions?",
+                answer: "This is severe ECV excess with pulmonary edema:\n• Apply oxygen to improve SpO₂\n• Keep HOB elevated (semi-Fowler's or high Fowler's)\n• Monitor respiratory status closely\n• Administer diuretics (furosemide) as ordered STAT\n• Monitor I&O strictly\n• Daily weights\n• Restrict fluids and sodium\n• Notify provider if condition worsens\n\nPulmonary edema is LIFE-THREATENING - ABCs come first!"
+            },
+            {
+                title: "🧠 Altered Mental Status",
+                patient: "55-year-old female, Na⁺ = 118 mEq/L",
+                presentation: "Found confused and lethargic. Reports severe headache and nausea. Has been drinking excessive water (>4L/day) for 'detox cleanse.' No vomiting or diarrhea. Urine output normal.",
+                question: "What's happening and how do you manage it?",
+                answer: "Hyponatremia from water intoxication (psychogenic polydipsia):\n\nWhat's happening: Excessive water intake diluted her sodium, causing brain cells to swell (cerebral edema).\n\nManagement:\n• Implement SEIZURE PRECAUTIONS (low Na⁺ risk!)\n• Fluid restriction - STOP the excess water intake\n• Monitor neuro status q1-2h\n• Check Na⁺ levels frequently\n• May need loop diuretic to eliminate water\n• Correct Na⁺ SLOWLY (too fast = osmotic demyelination syndrome)\n\nNever correct Na⁺ faster than 8-12 mEq/L per day!"
+            },
+            {
+                title: "🏃‍♀️ Post-Marathon Collapse",
+                patient: "28-year-old runner, collapsed after marathon",
+                presentation: "Skin flushed and dry. Mucous membranes sticky. Thirsty but too confused to drink. Temp 101.2°F. BP 92/58 with orthostatic drop. HR 118. Na⁺ = 158 mEq/L.",
+                question: "What type of imbalance and what fluid do you give?",
+                answer: "Clinical dehydration (ECV deficit + Hypernatremia):\n\nWhat happened: Lost more WATER than salt through sweat, causing hypovolemia AND hyperosmolality.\n\nFluid choice:\n• Start with 0.9% NS (isotonic) to restore volume FIRST\n• Then switch to hypotonic fluid (0.45% NS or D5W) to correct the hypernatremia\n• Give fluids SLOWLY to prevent cerebral edema\n• Cool patient down gradually\n• Monitor neuro status closely\n• Seizure precautions (Na⁺ >155)\n\nCorrect volume deficit before correcting osmolality!"
+            },
+            {
+                title: "💊 Medication Error",
+                patient: "85-year-old on multiple meds, takes Mg-containing antacids",
+                presentation: "Patient increasingly lethargic over 2 days. DTRs absent. BP 88/54, HR 48. Respirations 8/min, shallow. Mg²⁺ = 4.2 mEq/L. Has CKD stage 4.",
+                question: "What's the problem and what do you do NOW?",
+                answer: "CRITICAL hypermagnesemia with impending respiratory arrest!\n\nIMMEDIATE actions:\n1️⃣ Support airway/breathing - prepare for intubation\n2️⃣ Give calcium gluconate IV STAT (antidote)\n3️⃣ STOP all Mg-containing meds immediately\n4️⃣ Continuous cardiac monitoring\n5️⃣ Check respiratory rate q15min\n6️⃣ Notify provider urgently\n\nWhy it happened: CKD prevents Mg excretion + taking Mg-containing antacids = dangerous buildup. Always check renal function before Mg-containing meds!\n\nWithout DTRs and with respiratory depression, this patient is critically unstable!"
+            },
+            {
+                title: "🔬 Tumor Lysis Syndrome",
+                patient: "45-year-old male, Day 2 post-chemo for lymphoma",
+                presentation: "Labs: K⁺ = 6.8 mEq/L, PO₄³⁻ = 7.2 mg/dL, Ca²⁺ = 6.8 mg/dL. Patient reports muscle cramps and tingling around mouth. ECG shows peaked T-waves and prolonged QT.",
+                question: "What's causing this triad and what are your priorities?",
+                answer: "TUMOR LYSIS SYNDROME - medical emergency!\n\nWhat happened: Chemotherapy rapidly killed cancer cells → massive release of intracellular contents:\n• K⁺ released → hyperkalemia\n• Phosphate released → hyperphosphatemia\n• High PO₄³⁻ binds Ca²⁺ → hypocalcemia\n\nPriority actions:\n1️⃣ Address hyperkalemia FIRST (most life-threatening):\n   - Calcium gluconate for cardiac protection\n   - Insulin + glucose\n   - Kayexalate\n   - Cardiac monitoring\n\n2️⃣ Manage hypocalcemia:\n   - May need to give calcium (but carefully with high phosphate)\n   - Seizure precautions\n\n3️⃣ Reduce phosphate:\n   - Phosphate binders\n   - Aggressive hydration\n   - May need dialysis\n\nThis is why high-risk chemo patients get prophylactic allopurinol and IV fluids!"
+            }
+        ];
+        
+        function PatientAssessmentMode() {
+            const [selectedImbalance, setSelectedImbalance] = useState(null);
+            const [searchTerm, setSearchTerm] = useState('');
+            const [filterCategory, setFilterCategory] = useState('All');
+            
+            const filteredImbalances = imbalancesData.filter(imb => {
+                const matchesSearch = imb.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                    imb.assessment.some(a => a.toLowerCase().includes(searchTerm.toLowerCase()));
+                const matchesCategory = filterCategory === 'All' || imb.category === filterCategory;
+                return matchesSearch && matchesCategory;
+            });
+            
+            if (selectedImbalance) {
+                return (
+                    <div className="content-card">
+                        <button 
+                            className="btn btn-secondary"
+                            onClick={() => setSelectedImbalance(null)}
+                            style={{marginBottom: "20px"}}
+                        >
+                            ← Back to List
+                        </button>
+                        
+                        <div className="patient-card">
+                            <h2 style={{fontSize: "2em", marginBottom: "10px"}}>
+                                {selectedImbalance.name}
+                            </h2>
+                            <div style={{display: "flex", gap: "10px", flexWrap: "wrap"}}>
+                                <span className="badge badge-monitor">{selectedImbalance.category}</span>
+                                <span className={`badge badge-${selectedImbalance.severity}`}>
+                                    {selectedImbalance.severity.toUpperCase()}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div className="assessment-section">
+                            <h4>👁️ Assessment Findings (What You'll See)</h4>
+                            <ul>
+                                {selectedImbalance.assessment.map((finding, idx) => (
+                                    <li key={idx}>{finding}</li>
+                                ))}
+                            </ul>
+                        </div>
+                        
+                        <div className="assessment-section">
+                            <h4>💉 Nursing Interventions (What to Do)</h4>
+                            {selectedImbalance.interventions.map((intervention, idx) => (
+                                <div key={idx} className="intervention-box">
+                                    <strong>{idx + 1}.</strong> {intervention}
+                                </div>
+                            ))}
+                        </div>
+                        
+                        <div className="alert-box">
+                            <h4 style={{color: "#c53030", marginBottom: "10px"}}>
+                                ⚠️ SAFETY ALERT
+                            </h4>
+                            <p style={{fontSize: "1.1em"}}>{selectedImbalance.safety}</p>
+                        </div>
+                        
+                        <div className="assessment-section">
+                            <h4>🎯 Priority Assessment</h4>
+                            <p style={{fontSize: "1.1em", padding: "10px", background: "#edf2f7", borderRadius: "5px"}}>
+                                {selectedImbalance.priority}
+                            </p>
+                        </div>
+                        
+                        <div className="assessment-section">
+                            <h4>✅ Expected Outcomes</h4>
+                            <p style={{fontSize: "1.1em", padding: "10px", background: "#c6f6d5", borderRadius: "5px"}}>
+                                {selectedImbalance.expectedOutcomes}
+                            </p>
+                        </div>
+                    </div>
+                );
+            }
+            
+            return (
+                <div className="content-card">
+                    <h2 style={{textAlign: "center", marginBottom: "20px"}}>
+                        🏥 Patient Assessment Guide
+                    </h2>
+                    
+                    <input
+                        type="text"
+                        className="search-box"
+                        placeholder="Search by name or symptoms (e.g., 'edema', 'seizures', 'hyperkalemia')..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                    
+                    <div className="tabs">
+                        {['All', 'Volume', 'Osmolality', 'Electrolytes'].map(cat => (
+                            <button
+                                key={cat}
+                                className={`tab ${filterCategory === cat ? 'active' : ''}`}
+                                onClick={() => setFilterCategory(cat)}
+                            >
+                                {cat}
+                            </button>
+                        ))}
+                    </div>
+                    
+                    <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "15px"}}>
+                        {filteredImbalances.map(imbalance => (
+                            <div
+                                key={imbalance.id}
+                                className="patient-card"
+                                onClick={() => setSelectedImbalance(imbalance)}
+                                style={{cursor: "pointer"}}
+                            >
+                                <h3>{imbalance.name}</h3>
+                                <div style={{display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "10px"}}>
+                                    <span className="badge badge-monitor">{imbalance.category}</span>
+                                    <span className={`badge badge-${imbalance.severity}`}>
+                                        {imbalance.severity}
+                                    </span>
+                                </div>
+                                <p style={{color: "#4a5568", fontSize: "0.95em"}}>
+                                    Key signs: {imbalance.assessment.slice(0, 3).join(', ')}...
+                                </p>
+                                <p style={{color: "#667eea", marginTop: "10px", fontWeight: "600"}}>
+                                    Click to view full assessment →
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+        
+        function NursingChecklistMode() {
+            const [selectedPatient, setSelectedPatient] = useState('ecv-deficit');
+            const [checkedItems, setCheckedItems] = useState({});
+            
+            const patient = imbalancesData.find(p => p.id === selectedPatient);
+            
+            const toggleCheck = (category, index) => {
+                const key = `${category}-${index}`;
+                setCheckedItems(prev => ({
+                    ...prev,
+                    [key]: !prev[key]
+                }));
+            };
+            
+            const assessmentProgress = patient.assessment.filter((_, idx) => 
+                checkedItems[`assessment-${idx}`]
+            ).length;
+            
+            const interventionProgress = patient.interventions.filter((_, idx) => 
+                checkedItems[`intervention-${idx}`]
+            ).length;
+            
+            return (
+                <div className="content-card">
+                    <h2 style={{textAlign: "center", marginBottom: "20px"}}>
+                        ✅ Nursing Checklist Builder
+                    </h2>
+                    
+                    <p style={{textAlign: "center", marginBottom: "20px", color: "#718096"}}>
+                        Practice your assessment and intervention workflow
+                    </p>
+                    
+                    <div style={{marginBottom: "20px"}}>
+                        <label style={{fontWeight: "600", marginBottom: "10px", display: "block"}}>
+                            Select Patient Condition:
+                        </label>
+                        <select
+                            value={selectedPatient}
+                            onChange={(e) => {
+                                setSelectedPatient(e.target.value);
+                                setCheckedItems({});
+                            }}
+                            style={{
+                                width: "100%",
+                                padding: "12px",
+                                fontSize: "16px",
+                                borderRadius: "8px",
+                                border: "2px solid #cbd5e0"
+                            }}
+                        >
+                            {imbalancesData.map(imb => (
+                                <option key={imb.id} value={imb.id}>
+                                    {imb.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                    
+                    <div className="patient-card">
+                        <h3>{patient.name}</h3>
+                        <div className="alert-box" style={{marginTop: "15px"}}>
+                            <strong>⚠️ Safety Priority:</strong> {patient.safety}
+                        </div>
+                    </div>
+                    
+                    <div className="assessment-section">
+                        <h4>
+                            👁️ Assessment Checklist
+                            <span style={{float: "right", fontSize: "0.9em", color: "#667eea"}}>
+                                {assessmentProgress}/{patient.assessment.length} complete
+                            </span>
+                        </h4>
+                        <div className="progress-bar" style={{marginBottom: "15px"}}>
+                            <div 
+                                className="progress-fill"
+                                style={{width: `${(assessmentProgress / patient.assessment.length) * 100}%`}}
+                            />
+                        </div>
+                        {patient.assessment.map((item, idx) => (
+                            <div
+                                key={idx}
+                                className={`checklist-item ${checkedItems[`assessment-${idx}`] ? 'checked' : ''}`}
+                                onClick={() => toggleCheck('assessment', idx)}
+                            >
+                                <div className={`checkbox ${checkedItems[`assessment-${idx}`] ? 'checked' : ''}`}>
+                                    {checkedItems[`assessment-${idx}`] && '✓'}
+                                </div>
+                                <span>{item}</span>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    <div className="assessment-section">
+                        <h4>
+                            💉 Intervention Checklist
+                            <span style={{float: "right", fontSize: "0.9em", color: "#667eea"}}>
+                                {interventionProgress}/{patient.interventions.length} complete
+                            </span>
+                        </h4>
+                        <div className="progress-bar" style={{marginBottom: "15px"}}>
+                            <div 
+                                className="progress-fill"
+                                style={{width: `${(interventionProgress / patient.interventions.length) * 100}%`}}
+                            />
+                        </div>
+                        {patient.interventions.map((item, idx) => (
+                            <div
+                                key={idx}
+                                className={`checklist-item ${checkedItems[`intervention-${idx}`] ? 'checked' : ''}`}
+                                onClick={() => toggleCheck('intervention', idx)}
+                            >
+                                <div className={`checkbox ${checkedItems[`intervention-${idx}`] ? 'checked' : ''}`}>
+                                    {checkedItems[`intervention-${idx}`] && '✓'}
+                                </div>
+                                <span>{item}</span>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    {assessmentProgress === patient.assessment.length && 
+                     interventionProgress === patient.interventions.length && (
+                        <div style={{
+                            textAlign: "center",
+                            padding: "30px",
+                            background: "linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)",
+                            borderRadius: "15px",
+                            marginTop: "20px"
+                        }}>
+                            <h2 style={{fontSize: "2em", marginBottom: "10px"}}>🎉 All Done!</h2>
+                            <p style={{fontSize: "1.2em"}}>
+                                Great job completing all assessments and interventions!
+                            </p>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+        
+        function QuizMode() {
+            const [currentQuestion, setCurrentQuestion] = useState(0);
+            const [selectedAnswer, setSelectedAnswer] = useState(null);
+            const [showExplanation, setShowExplanation] = useState(false);
+            const [score, setScore] = useState(0);
+            const [quizComplete, setQuizComplete] = useState(false);
+            
+            const question = quizQuestions[currentQuestion];
+            
+            const handleAnswer = (index) => {
+                if (selectedAnswer !== null) return;
+                
+                setSelectedAnswer(index);
+                setShowExplanation(true);
+                
+                if (index === question.correct) {
+                    setScore(score + 1);
+                }
+            };
+            
+            const handleNext = () => {
+                if (currentQuestion < quizQuestions.length - 1) {
+                    setCurrentQuestion(currentQuestion + 1);
+                    setSelectedAnswer(null);
+                    setShowExplanation(false);
+                } else {
+                    setQuizComplete(true);
+                }
+            };
+            
+            const resetQuiz = () => {
+                setCurrentQuestion(0);
+                setSelectedAnswer(null);
+                setShowExplanation(false);
+                setScore(0);
+                setQuizComplete(false);
+            };
+            
+            if (quizComplete) {
+                const percentage = Math.round((score / quizQuestions.length) * 100);
+                return (
+                    <div className="content-card" style={{textAlign: "center"}}>
+                        <h2 style={{fontSize: "2.5em", marginBottom: "20px"}}>🎉 NCLEX Practice Complete!</h2>
+                        <div className="score-badge" style={{fontSize: "1.5em", display: "block", margin: "20px auto"}}>
+                            Score: {score} / {quizQuestions.length} ({percentage}%)
+                        </div>
+                        <p style={{fontSize: "1.2em", margin: "20px 0", color: "#4a5568"}}>
+                            {percentage >= 90 ? "Excellent! You're ready for clinical! 🌟" :
+                             percentage >= 75 ? "Good job! Review the missed questions. 👍" :
+                             percentage >= 60 ? "Keep practicing! You're getting there! 💪" :
+                             "More study time needed. You've got this! 📚"}
+                        </p>
+                        <button className="btn btn-primary" onClick={resetQuiz} style={{marginTop: "20px"}}>
+                            Try Again
+                        </button>
+                    </div>
+                );
+            }
+            
+            return (
+                <div className="content-card">
+                    <div className="progress-bar">
+                        <div 
+                            className="progress-fill" 
+                            style={{width: `${((currentQuestion + 1) / quizQuestions.length) * 100}%`}}
+                        />
+                    </div>
+                    
+                    <div style={{display: "flex", justifyContent: "space-between", marginBottom: "20px"}}>
+                        <span style={{color: "#718096"}}>
+                            Question {currentQuestion + 1} of {quizQuestions.length}
+                        </span>
+                        <span className="score-badge">
+                            Score: {score}
+                        </span>
+                    </div>
+                    
+                    <h2 style={{fontSize: "1.3em", marginBottom: "30px", color: "#2d3748", lineHeight: "1.6"}}>
+                        {question.question}
+                    </h2>
+                    
+                    <div>
+                        {question.options.map((option, index) => (
+                            <div
+                                key={index}
+                                className={`quiz-option ${
+                                    selectedAnswer !== null && index === question.correct ? 'correct' :
+                                    selectedAnswer === index && index !== question.correct ? 'incorrect' : ''
+                                }`}
+                                onClick={() => handleAnswer(index)}
+                                style={{pointerEvents: selectedAnswer !== null ? 'none' : 'auto'}}
+                            >
+                                <strong>{String.fromCharCode(65 + index)}.</strong> {option}
+                            </div>
+                        ))}
+                    </div>
+                    
+                    {showExplanation && (
+                        <div style={{
+                            marginTop: "30px",
+                            padding: "20px",
+                            background: selectedAnswer === question.correct ? "#f0fff4" : "#fff5f5",
+                            borderRadius: "10px",
+                            borderLeft: `4px solid ${selectedAnswer === question.correct ? "#48bb78" : "#f56565"}`
+                        }}>
+                            <h3 style={{marginBottom: "10px", color: "#2d3748"}}>
+                                {selectedAnswer === question.correct ? "✓ Correct!" : "✗ Incorrect"}
+                            </h3>
+                            <p style={{lineHeight: "1.6", color: "#4a5568", fontSize: "1.05em"}}>
+                                {question.explanation}
+                            </p>
+                        </div>
+                    )}
+                    
+                    {showExplanation && (
+                        <button 
+                            className="btn btn-primary" 
+                            onClick={handleNext}
+                            style={{marginTop: "20px", width: "100%"}}
+                        >
+                            {currentQuestion < quizQuestions.length - 1 ? "Next Question →" : "See Results"}
+                        </button>
+                    )}
+                </div>
+            );
+        }
+        
+        function ClinicalScenariosMode() {
+            const [currentScenario, setCurrentScenario] = useState(0);
+            const [showAnswer, setShowAnswer] = useState(false);
+            
+            const scenario = clinicalScenarios[currentScenario];
+            
+            const handleNext = () => {
+                setShowAnswer(false);
+                setCurrentScenario((prev) => (prev + 1) % clinicalScenarios.length);
+            };
+            
+            const handlePrevious = () => {
+                setShowAnswer(false);
+                setCurrentScenario((prev) => (prev - 1 + clinicalScenarios.length) % clinicalScenarios.length);
+            };
+            
+            return (
+                <div className="content-card">
+                    <h2 style={{textAlign: "center", marginBottom: "30px", fontSize: "2em"}}>
+                        🚨 Critical Care Scenarios
+                    </h2>
+                    
+                    <p style={{textAlign: "center", marginBottom: "20px", color: "#718096"}}>
+                        Case {currentScenario + 1} of {clinicalScenarios.length}
+                    </p>
+                    
+                    <div style={{
+                        background: "linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)",
+                        borderRadius: "15px",
+                        padding: "25px",
+                        marginBottom: "20px"
+                    }}>
+                        <h3 style={{fontSize: "1.8em", marginBottom: "20px", color: "#2d3748"}}>
+                            {scenario.title}
+                        </h3>
+                        
+                        <div style={{
+                            background: "white",
+                            padding: "20px",
+                            borderRadius: "10px",
+                            marginBottom: "15px"
+                        }}>
+                            <h4 style={{color: "#667eea", marginBottom: "10px"}}>📋 Patient:</h4>
+                            <p style={{fontSize: "1.1em", marginBottom: "15px"}}>{scenario.patient}</p>
+                            
+                            <h4 style={{color: "#667eea", marginBottom: "10px"}}>🔍 Presentation:</h4>
+                            <p style={{fontSize: "1.05em", lineHeight: "1.8", whiteSpace: "pre-line"}}>
+                                {scenario.presentation}
+                            </p>
+                        </div>
+                        
+                        <div style={{
+                            background: "white",
+                            padding: "20px",
+                            borderRadius: "10px",
+                            borderLeft: "5px solid #ed8936"
+                        }}>
+                            <h4 style={{color: "#dd6b20", fontSize: "1.2em"}}>
+                                🤔 {scenario.question}
+                            </h4>
+                        </div>
+                        
+                        {!showAnswer ? (
+                            <button 
+                                className="btn btn-primary" 
+                                onClick={() => setShowAnswer(true)}
+                                style={{width: "100%", fontSize: "1.1em", marginTop: "20px"}}
+                            >
+                                Show Clinical Reasoning 🔍
+                            </button>
+                        ) : (
+                            <div style={{
+                                background: "white",
+                                padding: "25px",
+                                borderRadius: "10px",
+                                borderLeft: "5px solid #48bb78",
+                                marginTop: "20px"
+                            }}>
+                                <h4 style={{color: "#2f855a", marginBottom: "15px", fontSize: "1.3em"}}>
+                                    ✓ Clinical Answer & Rationale:
+                                </h4>
+                                <p style={{fontSize: "1.05em", lineHeight: "1.8", whiteSpace: "pre-line"}}>
+                                    {scenario.answer}
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                    
+                    <div className="controls">
+                        <button className="btn btn-secondary" onClick={handlePrevious}>
+                            ← Previous Case
+                        </button>
+                        <button className="btn btn-primary" onClick={handleNext}>
+                            Next Case →
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+        
+        function PriorityTableMode() {
+            return (
+                <div className="content-card">
+                    <h2 style={{textAlign: "center", marginBottom: "30px", fontSize: "2em"}}>
+                        🎯 Nursing Priority Reference Table
+                    </h2>
+                    
+                    <p style={{textAlign: "center", marginBottom: "30px", color: "#718096", fontSize: "1.1em"}}>
+                        Quick reference for NCLEX and clinical practice
+                    </p>
+                    
+                    <div style={{overflowX: "auto"}}>
+                        <table className="priority-table">
+                            <thead>
+                                <tr>
+                                    <th>Imbalance</th>
+                                    <th>Priority Assessment</th>
+                                    <th>Priority Intervention</th>
+                                    <th>Safety Alert</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>ECV Deficit</strong></td>
+                                    <td>BP, HR, I&O, weight</td>
+                                    <td>Isotonic fluids</td>
+                                    <td><span className="badge badge-safety">Fall risk</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ECV Excess</strong></td>
+                                    <td>Lung sounds, edema</td>
+                                    <td>Diuretics, restrict fluids</td>
+                                    <td><span className="badge badge-critical">Pulmonary edema</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hyponatremia</strong></td>
+                                    <td>Neuro status</td>
+                                    <td>Restrict fluids</td>
+                                    <td><span className="badge badge-critical">Seizures</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hypernatremia</strong></td>
+                                    <td>Neuro status</td>
+                                    <td>Hypotonic fluids</td>
+                                    <td><span className="badge badge-critical">Seizures</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hypokalemia</strong></td>
+                                    <td>Cardiac rhythm</td>
+                                    <td>K⁺ replacement</td>
+                                    <td><span className="badge badge-critical">IV K⁺ slow & diluted</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hyperkalemia</strong></td>
+                                    <td>Cardiac rhythm</td>
+                                    <td>Insulin/glucose, Kayexalate</td>
+                                    <td><span className="badge badge-critical">Dysrhythmias</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hypocalcemia</strong></td>
+                                    <td>Chvostek/Trousseau</td>
+                                    <td>Ca²⁺ replacement</td>
+                                    <td><span className="badge badge-high">Seizure precautions</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hypercalcemia</strong></td>
+                                    <td>ECG, neuro</td>
+                                    <td>Fluids, mobility</td>
+                                    <td><span className="badge badge-monitor">Kidney stones</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hypomagnesemia</strong></td>
+                                    <td>DTRs, ECG</td>
+                                    <td>Mg²⁺ replacement</td>
+                                    <td><span className="badge badge-critical">Seizures</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hypermagnesemia</strong></td>
+                                    <td>DTRs, RR, HR</td>
+                                    <td>Stop Mg²⁺, Ca gluconate</td>
+                                    <td><span className="badge badge-critical">Respiratory arrest</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style={{marginTop: "30px", padding: "25px", background: "#f7fafc", borderRadius: "15px"}}>
+                        <h3 style={{marginBottom: "20px", color: "#2d3748"}}>💡 Key Nursing Pearls:</h3>
+                        <ul style={{lineHeight: "2", fontSize: "1.05em"}}>
+                            <li><strong>ABCs always come first:</strong> Airway, Breathing, Circulation</li>
+                            <li><strong>Cardiac monitoring:</strong> Essential for all K⁺, Ca²⁺, and Mg²⁺ imbalances</li>
+                            <li><strong>Never give IV K⁺ push:</strong> Always dilute and infuse slowly</li>
+                            <li><strong>Calcium gluconate:</strong> Antidote for both hyperkalemia (cardiac protection) and hypermagnesemia</li>
+                            <li><strong>Seizure precautions:</strong> For hyponatremia, hypernatremia, hypocalcemia, hypomagnesemia</li>
+                            <li><strong>Trend the labs:</strong> One abnormal value needs context - look at the pattern</li>
+                            <li><strong>Treat the patient, not the number:</strong> Symptoms matter more than mild lab changes</li>
+                            <li><strong>Daily weights are vital:</strong> 1 kg = 1 L of fluid</li>
+                        </ul>
+                    </div>
+                    
+                    <div style={{marginTop: "20px", padding: "25px", background: "#fef5e7", borderRadius: "15px"}}>
+                        <h3 style={{marginBottom: "15px", color: "#2d3748"}}>🎓 Patient Education Priorities:</h3>
+                        <ul style={{lineHeight: "2", fontSize: "1.05em"}}>
+                            <li>Maintain adequate hydration throughout the day</li>
+                            <li>Limit sodium intake and processed foods</li>
+                            <li>Report swelling, sudden weight changes, or confusion immediately</li>
+                            <li>Never self-adjust electrolyte supplements</li>
+                            <li>Read labels on OTC meds (may contain Na⁺ or Mg²⁺)</li>
+                            <li>Balance rest and activity to prevent fluid pooling</li>
+                        </ul>
+                    </div>
+                </div>
+            );
+        }
+        
+        function StudyGuideApp() {
+            const [activeMode, setActiveMode] = useState('assessment');
+            
+            return (
+                <div className="app-container">
+                    <div className="header">
+                        <h1>💧 Nursing Fluid & Electrolyte Mastery</h1>
+                        <p style={{fontSize: "1.2em", opacity: 0.9}}>
+                            Health Care of the Client I - Clinical Practice Guide
+                        </p>
+                    </div>
+                    
+                    <div className="nav-buttons">
+                        <button 
+                            className={`nav-btn ${activeMode === 'assessment' ? 'active' : ''}`}
+                            onClick={() => setActiveMode('assessment')}
+                        >
+                            👁️ Patient Assessment
+                        </button>
+                        <button 
+                            className={`nav-btn ${activeMode === 'checklist' ? 'active' : ''}`}
+                            onClick={() => setActiveMode('checklist')}
+                        >
+                            ✅ Nursing Checklist
+                        </button>
+                        <button 
+                            className={`nav-btn ${activeMode === 'quiz' ? 'active' : ''}`}
+                            onClick={() => setActiveMode('quiz')}
+                        >
+                            📝 NCLEX Practice
+                        </button>
+                        <button 
+                            className={`nav-btn ${activeMode === 'scenarios' ? 'active' : ''}`}
+                            onClick={() => setActiveMode('scenarios')}
+                        >
+                            🚨 Critical Cases
+                        </button>
+                        <button 
+                            className={`nav-btn ${activeMode === 'priority' ? 'active' : ''}`}
+                            onClick={() => setActiveMode('priority')}
+                        >
+                            🎯 Priority Table
+                        </button>
+                    </div>
+                    
+                    {activeMode === 'assessment' && <PatientAssessmentMode />}
+                    {activeMode === 'checklist' && <NursingChecklistMode />}
+                    {activeMode === 'quiz' && <QuizMode />}
+                    {activeMode === 'scenarios' && <ClinicalScenariosMode />}
+                    {activeMode === 'priority' && <PriorityTableMode />}
+                    
+                    <div style={{
+                        textAlign: "center",
+                        color: "white",
+                        marginTop: "30px",
+                        opacity: 0.9,
+                        fontSize: "0.9em"
+                    }}>
+                        <p>💪 Future nurse, you've got this! Practice makes perfect!</p>
+                        <p style={{marginTop: "10px"}}>
+                            Study tip: Use all modes for comprehensive NCLEX prep ✨
+                        </p>
+                    </div>
+                </div>
+            );
+        }
+        
+        ReactDOM.render(<StudyGuideApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>
